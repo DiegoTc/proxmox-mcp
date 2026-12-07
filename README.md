@@ -15,7 +15,7 @@
 
 This fork is prepared for `DiegoTc/proxmox-mcp` and preserves the upstream server, attribution, and release metadata. The Knowledge Platform infrastructure lives in a [separate repository](https://github.com/DiegoTc/selfhosted-knowledge-platform).
 
-To run this checkout locally, install the locked dependencies with `uv sync --locked --group dev` and start it with `uv run proxmox-mcp`. Set the connection variables from `.env.example` using your private environment, and use read-only access for inventory queries. The PyPI and GHCR names below identify upstream distributions.
+To run this checkout locally, install the locked dependencies with `uv sync --locked --group dev` and start it with `uv run proxmox-mcp`. Set the connection variables from `.env.example` using your private environment. Use read-only access for inventory queries, and set `PROXMOX_VERIFY_SSL=true` with a trusted Proxmox certificate. The PyPI and GHCR names below identify upstream distributions.
 
 ## Simple Proxmox MCP
 

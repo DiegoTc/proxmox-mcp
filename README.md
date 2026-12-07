@@ -13,6 +13,10 @@
 [![GHCR](https://img.shields.io/badge/ghcr-proxmox--mcp-2496ED?logo=docker&logoColor=white)](https://github.com/akmalovaa/proxmox-mcp/pkgs/container/proxmox-mcp)
 [![MCP](https://img.shields.io/badge/MCP-compatible-7C3AED)](https://modelcontextprotocol.io)
 
+This fork is prepared for `DiegoTc/proxmox-mcp` and preserves the upstream server, attribution, and release metadata. The Knowledge Platform infrastructure lives in a [separate repository](https://github.com/DiegoTc/selfhosted-knowledge-platform).
+
+To run this checkout locally, install the locked dependencies with `uv sync --locked --group dev` and start it with `uv run proxmox-mcp`. Set the connection variables from `.env.example` using your private environment, and use read-only access for inventory queries. The PyPI and GHCR names below identify upstream distributions.
+
 ## Simple Proxmox MCP
 
 <p align="center">
@@ -44,7 +48,7 @@ MCP server for managing Proxmox VE
 
 ```bash
 # token auth (recommended — see "Least privilege" for the user and role to give it):
-export PROXMOX_HOST=192.168.1.100
+export PROXMOX_HOST=192.0.2.10
 export PROXMOX_USER=mcp@pve
 export PROXMOX_TOKEN_NAME=mcp
 export PROXMOX_TOKEN_VALUE=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
@@ -411,7 +415,7 @@ src/proxmox_mcp/
 ### Run standalone (testing)
 
 ```bash
-export PROXMOX_HOST=192.168.1.100
+export PROXMOX_HOST=192.0.2.10
 export PROXMOX_USER=root@pam
 export PROXMOX_TOKEN_NAME=mcp
 export PROXMOX_TOKEN_VALUE=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
@@ -437,7 +441,7 @@ MCP client config:
       "command": "uv",
       "args": ["run", "--directory", "/path/to/proxmox-mcp", "python", "-m", "proxmox_mcp"],
       "env": {
-        "PROXMOX_HOST": "192.168.1.100",
+        "PROXMOX_HOST": "192.0.2.10",
         "PROXMOX_TOKEN_NAME": "mcp",
         "PROXMOX_TOKEN_VALUE": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
       }

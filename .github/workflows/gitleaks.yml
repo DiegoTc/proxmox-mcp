@@ -1,0 +1,22 @@
+name: Secret scanning
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan Git history and checked-out files
+        run: |
+          image=ghcr.io/gitleaks/gitleaks:v8.30.1
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            "$image" git /repo --log-opts='--all --full-history' --redact=100
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" "$image" dir /repo --redact=100
